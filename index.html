@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liga Penta · Campeonatos amadores de LoL</title>
+<meta name="claude:search" content="Liga Penta: site de campeonatos amadores de League of Legends. O jogador vê as copas com prêmio e inscrição, acompanha a chave, busca jogadores, monta o escudo do time e o próprio mascote. Visual escuro azul-marinho com dourado, neve caindo e troféu dourado. Aqui roda como prévia com dados de exemplo.">
+<meta name="description" content="Liga Penta: campeonatos amadores de League of Legends com inscrição por time, duo ou solo, chave ao vivo e ranking anual.">
+<meta name="theme-color" content="#060a18">
+<link rel="icon" href="img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060a18;--soft:#0b1230;--card:#101a3d;--ink:#eef2ff;--mut:#93a0c4;--blue:#1f6bff;--gold:#f5b942;--ok:#4fd197;--bad:#ff6b70;--line:#1f2b55}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:64px}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;line-height:1;margin:0 0 .35em}
+h1,h2{font-style:italic;font-weight:800}h2{font-size:clamp(30px,5vw,44px)}h3{font-size:22px;font-weight:700}
+.w{max-width:1200px;margin:0 auto;padding:0 16px}section{padding:44px 0}
+.alt{background:var(--soft)}
+button,.btn{font:700 16px Barlow,sans-serif;min-height:46px;padding:10px 20px;border-radius:10px;border:0;cursor:pointer;background:linear-gradient(180deg,#ffd76a,#e9a521);color:#1a1200;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button[disabled]{opacity:.5;cursor:not-allowed}
+.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #3a4a85}
+.sm{min-height:38px;padding:6px 14px;font-size:14px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{font:16px Barlow,sans-serif;min-height:46px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.mut{color:var(--mut)}.note{font-size:13px;color:var(--mut)}.sh{margin-bottom:18px}.sh p{margin:0;color:var(--mut)}
+.scroll{overflow-x:auto}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.top{position:sticky;top:0;z-index:20;background:#060a18f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:14px;height:68px}
+.top img{height:54px;display:block}
+.top nav{display:flex;gap:2px;margin-left:auto}
+.top nav a{color:#c9d3f2;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}
+.top nav a:hover{background:#ffffff12}
+.bot{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#060a18;border-top:1px solid var(--line);display:none;grid-template-columns:repeat(5,1fr)}
+.bot a{color:var(--mut);text-decoration:none;font-size:12px;font-weight:600;display:grid;place-items:center;gap:2px;padding:7px 0 9px;min-height:58px}
+.bot svg{width:22px;height:22px}
+@media(max-width:860px){.top nav{display:none}.top #btnAuth{margin-left:auto}.bot{display:grid}}
+@media(min-width:861px){body{padding-bottom:0}}
+
+.hero{padding:0 0 26px;background:linear-gradient(180deg,#060a18b8,#060a18f0 70%,#060a18),url(img/arena.jpg) center top/cover}
+.hero>.w:first-child{display:grid;justify-items:center;text-align:center;gap:14px;padding-top:clamp(28px,7vh,70px);padding-bottom:22px;min-height:min(760px,calc(100vh - 150px));align-content:center}
+.hlogo{width:min(300px,62vw);filter:drop-shadow(0 10px 30px #1f6bff66)}
+.hero h1{font-size:clamp(44px,9vw,100px);margin:0;letter-spacing:.01em}.hero h1 em{color:var(--gold);font-style:inherit}
+.hero p{font-size:clamp(17px,2.200vw,21px);color:#d7dff7;max-width:46ch;margin:0}
+.hcta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.big{min-height:54px;padding:12px 30px;font-size:18px}
+.kick{display:inline-block;background:linear-gradient(180deg,#ffd76a,#e9a521);color:#1a1200;font-weight:700;font-size:13px;padding:4px 10px;border-radius:6px;width:max-content}
+.hnext{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left;text-decoration:none;color:var(--ink);background:#0d1b4ae6;border:1px solid #2b4fa8;border-radius:16px;padding:14px 16px;width:min(680px,100%);margin-top:8px}
+.hnext>div:first-child{display:grid;gap:4px}.hnext>div:first-child>b{font:italic 800 28px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.hnext span{color:#c9d3f2;font-size:15px}.hnext .kick{color:#1a1200;font-size:13px}.hnext span b{color:var(--gold)}
+.cd{display:flex;gap:6px}.cd div{background:#060a18;border:1px solid #2b4fa8;border-radius:10px;padding:5px 8px;text-align:center;min-width:54px}
+.cd b{font:800 24px "Barlow Condensed";display:block}.cd span{font-size:11px;color:var(--mut)}
+.hsearch{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:6px 6px 6px 14px;width:min(560px,100%)}
+.hsearch svg{width:20px;height:20px;color:#5d6780;flex:none}.hsearch input{border:0;background:none;color:#111;min-height:42px;padding:0;flex:1}.hsearch input:focus{outline:none}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trio a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none}
+.trio i{grid-row:span 2;font:italic 800 46px/1 "Barlow Condensed",sans-serif;color:var(--gold)}.trio b{font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase}.trio span{color:var(--mut);font-size:14px}
+.nextc{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(90deg,#12266b,#0d1b4a);border:1px solid var(--gold);border-radius:16px;padding:16px}
+.nextc>div{display:grid;gap:2px}.nextc b{font:700 24px "Barlow Condensed",sans-serif;text-transform:uppercase}
+@media(max-width:700px){.trio{grid-template-columns:1fr}.hnext{justify-content:center;text-align:center}.hnext>div:first-child{justify-items:center}.nextc button{width:100%}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.prod{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pimg{position:relative;min-height:150px;margin:12px 12px 0;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;padding:14px;background-size:cover;background-position:center}
+.pimg>div{max-width:64%}.pimg small{display:block;font-size:13px;font-weight:600;color:#c9d3f2}
+.pimg b{font:italic 800 27px/.95 "Barlow Condensed";text-transform:uppercase}
+.pill{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);font-size:13px;font-weight:700;text-transform:uppercase;padding:4px 14px;border-radius:99px;background:#8fbf1f;color:#0d1400;white-space:nowrap}
+.pill.g{background:var(--gold);color:#1a1200}.pill.x{background:#7c86a8;color:#0b1020}
+.pb{padding:24px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}.meta b{color:var(--gold);font-size:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{border:1px solid #33427a;border-radius:6px;padding:5px 10px;font-size:13px;font-weight:600;text-transform:uppercase}
+.ins{font-size:14px;color:var(--mut)}.ins b{color:var(--ink)}
+.prod button{margin-top:auto;width:100%}
+
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:14px}.bar label{flex:1 1 240px}
+.steps{display:flex;margin:0 0 18px;overflow-x:auto}
+.steps span{flex:1 0 auto;text-align:center;color:var(--mut);border-bottom:3px solid var(--line);font-size:15px;font-weight:600;padding:10px 14px}
+.steps .done{color:var(--ok);border-color:var(--ok)}.steps .now{color:var(--gold);border-color:var(--gold)}
+.pan{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.tc{display:flex;gap:10px;align-items:center;justify-content:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;color:var(--ink);font-weight:400;min-height:62px;width:100%}
+.tc svg{width:42px;height:42px;flex:none}.tc b{display:block}.tc span{font-size:13px;color:var(--mut)}
+.br{display:flex;gap:16px;min-width:max-content}
+.rd{display:flex;flex-direction:column;justify-content:space-around;gap:12px;width:210px}
+.rd h4{margin:0;font-size:13px;color:var(--mut)}
+.mt{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tr{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:14px;min-height:42px;width:100%;background:none;color:var(--ink);border-radius:0;font-weight:500;justify-content:flex-start}
+.tr+.tr{border-top:1px solid var(--line)}.tr svg{width:26px;height:26px;flex:none}
+.tr span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.tr.win{font-weight:700}.tr.lose{opacity:.45}.tr.tbd{color:var(--mut)}
+.mt .res{width:100%;border-radius:0;min-height:36px;font-size:13px;background:#12266b;color:#fff}
+.pix{display:grid;gap:8px;justify-items:start}.pix .qr{background:#fff;border-radius:12px;padding:8px;width:min(240px,100%)}.pix .qr svg{display:block;width:100%;height:auto}
+.x1bar{position:relative;height:10px;border-radius:99px;background:#0d1b4a;overflow:hidden}.x1bar i{position:absolute;inset:0 auto 0 0;background:var(--gold);border-radius:99px}.x1bar u{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.champ{background:linear-gradient(180deg,#12266b,#0a1030);border:1px solid var(--gold);border-radius:14px;padding:16px;text-align:center;display:grid;justify-items:center;gap:6px}
+
+.jg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:18px;margin-top:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;align-content:start}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kp div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}.kp b{display:block;font:800 22px "Barlow Condensed"}.kp span{font-size:12px;color:var(--mut)}
+.opgg{background:#5383e8;color:#fff}
+.hist{display:grid;gap:8px}
+.hm{display:grid;grid-template-columns:5px 1fr auto auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 0;font-size:14px;overflow:hidden}
+.hm i{align-self:stretch;background:var(--bad)}.hm.v i{background:var(--ok)}.hm b{display:block;font-size:15px}
+.hm .r{font-weight:700;color:var(--bad)}.hm.v .r{color:var(--ok)}
+@media(max-width:860px){.jg{grid-template-columns:1fr}}
+
+.rk{width:100%;border-collapse:collapse}
+.rk th,.rk td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.rk th{font-size:13px;color:var(--mut);font-weight:600}
+.rk td:first-child{font:800 22px "Barlow Condensed";width:52px}
+.rk .tm{display:flex;align-items:center;gap:10px;font-weight:700}.rk .tm svg{width:38px;height:38px;flex:none}
+.rk tr.cut td{border-bottom:2px solid var(--gold)}.rk .pts{font-weight:700;color:var(--gold)}
+.split{display:flex;height:52px;border-radius:12px;overflow:hidden;font-weight:700;font-size:14px;margin-top:10px}
+.split div{display:grid;place-items:center;padding:0 8px;text-align:center;line-height:1.1}
+
+.tg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
+.form{display:grid;gap:14px}.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}.half{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);min-height:42px;padding:8px 14px;font-size:15px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.chips{align-items:flex-start}.chips .sw{width:42px;height:42px;min-height:42px;padding:0;box-shadow:none;outline:3px solid transparent;outline-offset:2px;border-radius:50%}
+.chips .sw[aria-pressed=true]{outline-color:var(--ink)}
+.pv{background:radial-gradient(circle at 50% 35%,#1b3a9c,#0a1030 72%);border:1px solid #2b4fa8;border-radius:20px;padding:24px;display:grid;justify-items:center;gap:6px;position:sticky;top:90px}
+.pv .em{width:min(250px,64vw);aspect-ratio:1}
+.pv h3{font-size:32px;margin:6px 0 0;font-style:italic;font-weight:800}
+.sizes{display:flex;gap:14px;align-items:center;margin-top:10px;padding-top:12px;border-top:1px solid #ffffff22}
+.xp{width:100%;font-size:13px;margin-top:8px}.xp div{height:8px;border-radius:9px;background:#ffffff26;overflow:hidden;margin-top:4px}.xp i{display:block;height:100%;background:var(--gold)}
+@media(max-width:860px){.tg{grid-template-columns:1fr}.pv{position:static;order:-1}}
+.fx-brilho{animation:glow 2.2s ease-in-out infinite}.fx-pulso{animation:pulse 1.8s ease-in-out infinite}.fx-anel .ring{transform-origin:100px 100px;animation:spin 8s linear infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 14px var(--c))}}@keyframes pulse{50%{transform:scale(1.05)}}@keyframes spin{to{transform:rotate(360deg)}}
+
+.adm{display:grid;gap:18px}.adm .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.adm .row>b{flex:1 1 200px}.adm select{width:auto}
+.st{font-size:12px;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#33427a}.st.pago{background:#1d6b47}.st.pendente{background:#8a5a0c}
+
+.live iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
+footer{background:#03050d;color:var(--mut);font-size:14px;padding:34px 0}
+footer img{height:96px}footer a{color:var(--mut)}
+
+dialog{border:1px solid var(--line);border-radius:18px;padding:0;max-width:min(480px,94vw);width:100%;background:var(--soft);color:var(--ink)}
+dialog::backdrop{background:#000b}
+.dh{background:linear-gradient(180deg,#12266b,#0a1030);border-bottom:3px solid var(--gold);padding:16px 20px}.dh h3{margin:0}.dh p{margin:4px 0 0;color:#c9d3f2;font-size:14px}
+.db{padding:18px 20px;display:grid;gap:14px}
+.opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt button{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);display:grid;text-align:left;gap:1px;padding:10px;font-weight:500;align-content:start}
+.opt button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--gold)}
+.opt small{color:var(--mut);font-size:12px}.opt b{font:800 22px "Barlow Condensed"}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.da{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.err{color:var(--bad);font-size:14px;min-height:1em}
+.side{position:fixed;left:0;top:0;bottom:0;width:232px;background:#070c1f;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px;padding:14px 10px;z-index:22;overflow-y:auto}
+.slogo img{height:72px;display:block;margin:0 auto 6px}
+.side nav{display:grid;gap:2px}
+.side nav a{display:flex;gap:10px;align-items:center;color:#c9d3f2;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;min-height:44px}
+.side nav a svg{width:20px;height:20px;flex:none}.side nav a:hover{background:#ffffff10}.side nav a.on{background:#12266b;color:#fff}
+.acc{margin-top:auto;background:#0d1b4a;color:#fff;justify-content:flex-start;box-shadow:inset 0 0 0 1px #2b4fa8;width:100%}.acc svg{width:32px;height:32px;flex:none}
+#main{margin-left:232px}.top{display:none}.off{display:none!important}
+.top #menuBtn{padding:6px 10px}.top #menuBtn svg{width:22px;height:22px}
+.jr{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.jimg{aspect-ratio:16/10;background-size:cover;background-position:center;border-radius:8px}.jact{display:flex;gap:8px;flex-wrap:wrap}
+@media(min-width:861px){#demo{margin-left:232px}}
+@media(max-width:860px){.top{display:block}#main{margin-left:0}.side{transform:translateX(-100%);transition:transform .2s;z-index:40;width:264px}.side.open{transform:none;box-shadow:0 0 0 100vmax #000a}.jr{grid-template-columns:84px minmax(0,1fr)}.jact{grid-column:1/-1}}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.post{background:none;padding:0;display:grid;gap:8px;text-align:left;color:var(--ink);font-weight:400;align-content:start;border-radius:12px;justify-content:stretch}
+.thumb{aspect-ratio:16/9;border-radius:12px;background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;padding:14px;border:1px solid var(--line);overflow:hidden;transition:border-color .15s,transform .15s}
+.post:hover .thumb{border-color:var(--gold);transform:translateY(-2px)}
+.thumb b{font:italic 800 clamp(22px,2.600vw,28px)/.95 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 #000b}
+.ptag{position:absolute;left:12px;top:12px;background:linear-gradient(180deg,#ffd76a,#e9a521);color:#1a1200;font-size:12px;font-weight:700;text-transform:uppercase;padding:3px 10px;border-radius:5px}
+.pex{color:var(--mut);font-size:14px}
+@media(min-width:700px){.post.big{grid-column:span 2;grid-row:span 2}.post.big .thumb b{font-size:clamp(30px,4.400vw,50px)}}
+.poster{aspect-ratio:16/9;max-height:70vh;width:100%;border-radius:14px;background:linear-gradient(#060a1899,#060a18cc),url(img/arena.jpg) center/cover;display:grid;place-items:center;align-content:center;gap:12px;color:#fff;text-decoration:none;text-align:center;padding:20px;border:1px solid var(--line)}
+.poster svg{width:84px;height:84px}
+#video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block}
+textarea{font:16px Barlow,sans-serif;min-height:120px;padding:10px 12px;border-radius:10px;border:1.500px solid var(--line);background:var(--bg);color:var(--ink);width:100%;resize:vertical}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:h}
+.how li{counter-increment:h;display:grid;grid-template-columns:56px minmax(0,1fr);gap:2px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.how li::before{content:counter(h);grid-row:span 2;font:italic 800 44px/1 "Barlow Condensed",sans-serif;color:var(--gold);text-align:center}
+.how b{font:700 22px "Barlow Condensed",sans-serif;text-transform:uppercase}.how span{color:#c9d3f2}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}
+.rules div{border-top:3px solid var(--gold);padding-top:10px}.rules p{margin:0;color:var(--mut)}
+dialog[open]{display:flex;flex-direction:column;max-height:94vh}.db{overflow-y:auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:12px;padding:4px}
+.tabs button{background:none;color:var(--mut);min-height:42px}.tabs button[aria-pressed=true]{background:#12266b;color:#fff}
+.chk{display:flex;grid-template-columns:none;gap:10px;align-items:center;font-weight:500}.chk input{width:24px;min-height:24px;flex:none}
+.doc{max-width:820px}.doc h3{margin:22px 0 6px;color:var(--gold)}.doc p{margin:0;color:#d7dff7}
+#intro{position:fixed;inset:0;z-index:50;background:#060a18;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:16px 16px 26px;overflow:hidden}
+#intro>*{position:relative;flex:none}
+#inBg,.inshade{position:absolute!important;inset:0}
+#inBg{overflow:hidden}#inBg iframe{position:absolute;left:50%;top:50%;width:max(100vw,177.780vh);height:max(100vh,56.250vw);transform:translate(-50%,-50%);border:0;pointer-events:none}
+#inBg.still{background:url(img/arena.jpg) center/cover;animation:kb 22s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.16)}}
+.inshade{background:linear-gradient(180deg,#060a18a6 0%,#060a1826 30%,#060a18eb 76%)}
+.inlogo{position:absolute!important;left:16px;top:12px;width:min(150px,36vw)}
+.intop{position:absolute!important;right:14px;top:14px;display:flex;gap:8px}.intop button{background:#060a18b3}
+.insteps{width:min(760px,100%);background:#0d1b4ad9;backdrop-filter:blur(6px);border:1px solid #2b4fa8;border-radius:16px;padding:16px;display:grid;gap:12px}
+.inbar{height:4px;border-radius:4px;background:#ffffff22;overflow:hidden}.inbar i{display:block;height:100%;width:0;background:var(--gold)}
+#inStep{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:center;min-height:86px}
+#inStep i{grid-row:span 2;font:italic 800 72px/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+#inStep b{font:italic 800 clamp(26px,4vw,38px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase}#inStep span{color:#d7dff7}
+.indots{display:flex;gap:6px;justify-content:center}.indots button{width:44px;min-height:32px;padding:0;background:none}.indots button::after{content:"";width:10px;height:10px;border-radius:9px;background:#ffffff55}.indots button[aria-current=true]::after{width:26px;background:var(--gold)}
+#demo{background:#8a5a0c;color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+#chatFab{position:fixed;right:14px;bottom:74px;z-index:25;box-shadow:0 6px 18px #0008}
+@media(min-width:861px){#chatFab{bottom:18px}}
+#btnAuth svg{width:26px;height:26px;flex:none}
+.msgs{height:min(44vh,320px);overflow-y:auto;display:grid;gap:10px;align-content:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+.msgs:empty::before{content:"Nenhuma mensagem ainda. Diga oi.";color:var(--mut);font-size:14px}
+.msg{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;font-size:15px;overflow-wrap:anywhere}.msg svg{width:32px;height:32px}.msg b{font-size:13px;color:var(--mut)}
+.send{display:flex;gap:8px}.send input{flex:1}
+.code{font:800 26px "Barlow Condensed";letter-spacing:1px;background:var(--bg);border:1px dashed var(--gold);border-radius:10px;padding:10px;text-align:center;overflow-wrap:anywhere}
+.timer{font:800 44px "Barlow Condensed";color:var(--gold);text-align:center;line-height:1}
+.mt .res+.res{border-top:1px solid #ffffff22}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#12266b;border:1px solid var(--gold);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;display:none;max-width:90vw}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="demo" hidden>Demonstração: dá para testar tudo (conta, time, inscrição, chave, sala e chat). É simulado e nada fica salvo.</div>
+<header class="top"><div class="w">
+  <button id="menuBtn" class="ghost sm" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a href="#inicio"><img src="img/logo.png" alt="Liga Penta"></a>
+  <button id="btnAuth" class="sm">Entrar</button>
+</div></header>
+<aside class="side" id="side">
+  <a href="#inicio" class="slogo"><img src="img/logo.png" alt="Liga Penta"></a>
+  <nav id="snav" aria-label="Menu">
+    <a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/></svg>Início</a>
+    <a href="#como"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 1-1 1.700M12 17h.01"/></svg>Como funciona</a>
+    <a href="#minhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/></svg>Minhas copas</a>
+    <a href="#chave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h5v4H3zM3 15h5v4H3zM8 7h4v10H8M12 12h5M17 10h4v4h-4z"/></svg>Chave</a>
+    <a href="#jogadores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 15-5 16 0"/></svg>Jogadores</a>
+    <a href="#ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Ranking</a>
+    <a href="#time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 20 6v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Meu time</a>
+    <a href="#perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 10h.01M15 10h.01M8.500 15q3.500 3 7 0"/></svg>Meu mascote</a>
+    <a href="#admin" id="navAdm" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16M18 10v4"/></svg>Organizar copas</a>
+  </nav>
+  <button id="sideAcc" class="acc">Entrar</button>
+</aside>
+<main id="main">
+
+<section class="hero" id="inicio"><div class="w">
+  <img class="hlogo" src="img/logo.png" alt="Liga Penta">
+  <h1>Jogue LoL <em>valendo prêmio</em></h1>
+  <p id="hSub">Campeonatos amadores 5 contra 5. Monte seu time, entre na chave e dispute.</p>
+  <div class="hcta"><a class="btn big" href="#copas">Quero jogar</a><a class="btn ghost big" href="#como">Como funciona</a></div>
+  <button class="ghost sm" id="inOpen" type="button">▶ Assistir à abertura</button>
+  <a class="hnext" href="#copas"><div><span class="kick" id="hKick">Liga Penta</span><b id="hTitle"></b><span>Prêmio: <b id="hPrize">—</b></span></div><div class="cd" id="cd"></div></a>
+  <form class="hsearch" id="hsf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="hq" placeholder="Buscar jogador: Nome#BR1" aria-label="Buscar jogador" autocomplete="off"><button class="sm">Buscar</button></form>
+</div>
+<div class="w" id="nextBox"></div></section>
+
+<section class="live" id="live" hidden><div class="w"><div class="sh"><h2>Ao vivo</h2></div><div id="liveBox"></div></div></section>
+
+<section id="novidades" hidden><div class="w">
+  <div class="sh"><h2>Novidades</h2><p>Avisos, guias e tudo que vem por aí na liga.</p></div>
+  <div class="posts" id="posts"></div>
+</div></section>
+
+<section id="video" hidden><div class="w">
+  <div class="sh"><h2>Assista</h2></div>
+  <div id="videoBox"></div>
+</div></section>
+
+<section class="alt" id="copas"><div class="w">
+  <div class="sh"><h2>Encontrar copas</h2><p>Escolha a copa da sua divisão e garanta a vaga.</p></div>
+  <div class="bar"><label>Divisão<select id="fDiv"></select></label><label>Formato<select id="fFmt"></select></label><label>Situação<select id="fSit"><option value="">Qualquer situação</option><option value="a">Inscrições abertas</option><option value="e">Em andamento</option><option value="f">Finalizadas</option></select></label></div>
+  <div class="grid" id="grid"><p class="mut">Carregando copas…</p></div>
+</div></section>
+
+<section id="minhas"><div class="w">
+  <div class="sh"><h2>Minhas copas</h2><p>As copas em que você se inscreveu, com pagamento e atalho para a chave.</p></div>
+  <div id="mine"></div>
+</div></section>
+
+<section id="como"><div class="w">
+  <div class="sh"><h2>Como funciona a liga</h2><p>Do cadastro ao prêmio, em 7 passos.</p></div>
+  <ol class="how">
+    <li><b>Crie sua conta</b><span>Cadastre e-mail e senha, escolha um apelido e informe seu Riot ID (o nome do LoL com a tag, tipo Nome#BR1). Monte também o seu mascote.</span></li>
+    <li><b>Monte ou entre em um time</b><span>O capitão cria o time, monta o escudo e recebe um código de convite. Os outros quatro entram com esse código, cada um na sua conta, e escolhem a rota. Sem time? Inscreva-se solo ou em duo e a organização monta os times pelo elo.</span></li>
+    <li><b>Inscreva-se em uma copa</b><span>Escolha a copa da sua divisão. Nas gratuitas a vaga é confirmada na hora. Nas pagas, a vaga é garantida quando o pagamento (cartão ou Pix) é aprovado.</span></li>
+    <li><b>Acompanhe o sorteio</b><span>Até o sorteio, a página da chave mostra só os times inscritos. Depois do sorteio feito pela organização, a chave aparece com todos os confrontos.</span></li>
+    <li><b>Dia de jogo: sala e 5 minutos</b><span>Na hora da partida, o moderador abre a sala e o código do torneio aparece para os dois times. Vocês têm 5 minutos para entrar no LoL com o código e confirmar presença. Time que não aparece perde por W.O.</span></li>
+    <li><b>Resultado e chave</b><span>Terminada a partida, o moderador lança o resultado. A chave avança sozinha e o próximo confronto já aparece. Dúvidas e problemas se resolvem no chat da sala, com a moderação.</span></li>
+    <li><b>Prêmios e ranking</b><span>O campeão recebe o prêmio da copa e o troféu no perfil do time. Toda copa soma pontos no ranking anual: campeão 100, vice 70 e 5 por vitória. Os 8 melhores do ano jogam a Grande Final.</span></li>
+  </ol>
+  <div class="rules">
+    <div><h3>Regras básicas</h3><p>Só maiores de 18 anos. Cada jogador usa a própria conta do LoL, a mesma do cadastro. Conta emprestada, smurf fora da divisão ou ofensa no chat tiram o time da copa.</p></div>
+    <div><h3>Liga independente</h3><p>A Liga Penta é organizada pela comunidade e não tem ligação com a Riot Games.</p></div>
+  </div>
+  <a class="btn" href="#copas" style="margin-top:20px">Ver copas abertas</a>
+</div></section>
+
+<section id="regras"><div class="w doc">
+  <div class="sh"><h2>Regulamento</h2><p>Vale para todas as copas da Liga Penta.</p></div>
+  <h3>1. Quem pode jogar</h3>
+  <p>Maiores de 18 anos, com cadastro completo e conta própria de League of Legends no servidor brasileiro. O Riot ID do cadastro é o que vale na partida.</p>
+  <h3>2. Times e inscrição</h3>
+  <p>Cada time tem 5 jogadores e um capitão. Um jogador só pode estar em um time por vez. A vaga é confirmada na hora nas copas gratuitas e, nas pagas, quando o pagamento é aprovado. Inscrição paga pode ser cancelada com devolução até o fechamento das inscrições da copa.</p>
+  <h3>X1 de Sábado</h3>
+  <p>Todo sábado, às 23h. Um contra um, mata-mata, de 24 a 32 jogadores, entrada única por jogador. O torneio só acontece com 24 inscritos pagos; se não fechar, o valor é devolvido a todos. O campeão leva o prêmio, que cresce conforme o número de inscritos. A partida é no Howling Abyss e vence quem fizer primeiro: um abate, 100 de farm ou a primeira torre. A final é melhor de três.</p>
+  <h3>3. Divisões</h3>
+  <p>Cada copa tem uma faixa de elo. Vale o maior elo de cada jogador na temporada atual. Jogar com conta de elo menor que o seu (smurf) ou com conta emprestada elimina o time.</p>
+  <h3>4. Sorteio e chave</h3>
+  <p>O sorteio é feito pela organização depois que as inscrições fecham e fica público na página da chave. As partidas seguem o formato indicado em cada copa.</p>
+  <h3>5. Dia de jogo</h3>
+  <p>O moderador abre a sala e divulga o código do torneio aos dois lados. A partir desse momento, cada time tem 5 minutos para entrar na sala do LoL e confirmar no site. Quando todos confirmam, começa um segundo prazo de 5 minutos para a partida começar.</p>
+  <p><b>Atraso e punições.</b> Time que não estiver completo na sala no primeiro prazo, ou que segurar o início depois do segundo, perde a partida por W.O. e 10 pontos no ranking. Em melhor de três, o W.O. vale a série. Segundo W.O. por atraso na mesma temporada tira o time da copa seguinte. Faltar sem avisar depois de inscrito não dá direito a devolução da entrada. No X1 valem os mesmos prazos para o jogador.</p>
+  <h3>6. Durante a partida</h3>
+  <p>Cada time pode pedir pausas que somem até 10 minutos por partida. Queda de conexão antes do minuto 3, sem abate, permite recomeçar a partida uma vez. Uso de programas proibidos pela Riot elimina o time.</p>
+  <h3>7. Resultado</h3>
+  <p>O moderador lança o resultado ao fim da partida. Contestações são feitas no chat da sala em até 15 minutos, com captura de tela. A decisão da moderação é final.</p>
+  <h3>8. Conduta</h3>
+  <p>Ofensa, preconceito, ameaça ou assédio no chat ou em jogo geram advertência, perda da partida ou exclusão da liga, conforme a gravidade.</p>
+  <h3>9. Prêmios</h3>
+  <p>O prêmio de cada copa aparece na página da copa. Prêmios em dinheiro são pagos por Pix ao capitão ou aos jogadores em até 5 dias úteis depois da final. Troféus e vagas ficam registrados no perfil do time.</p>
+  <h3>10. Liga independente</h3>
+  <p>A Liga Penta é organizada pela comunidade, não tem ligação com a Riot Games e pode ajustar este regulamento, avisando na página de novidades.</p>
+</div></section>
+
+<section id="privacidade"><div class="w doc">
+  <div class="sh"><h2>Política de privacidade</h2><p>Como a Liga Penta usa os dados do seu cadastro.</p></div>
+  <h3>Dados que pedimos</h3>
+  <p>E-mail e senha de acesso, apelido, Riot ID, rotas, elo, estado, nome completo, data de nascimento, WhatsApp, cidade e, se você quiser, Discord e chave Pix. Se enviar uma logo ou montar um mascote, guardamos também.</p>
+  <h3>Para que usamos</h3>
+  <p>Para criar sua conta, montar times e chaves, confirmar que você é maior de idade, falar com você no dia do jogo e pagar prêmios. Não vendemos nem repassamos seus dados para propaganda.</p>
+  <h3>Quem vê</h3>
+  <p>Ficam públicos: apelido, Riot ID, rota, elo, estado, mascote, time e resultados. Nome completo, nascimento, WhatsApp, cidade, Discord e Pix só são vistos por você e pela organização.</p>
+  <h3>Pagamentos</h3>
+  <p>Os pagamentos são processados pelo Mercado Pago. A liga não recebe nem guarda dados de cartão.</p>
+  <h3>Dados do jogo</h3>
+  <p>O elo e o histórico de partidas mostrados no site vêm da Riot Games, a partir do Riot ID informado.</p>
+  <h3>Por quanto tempo</h3>
+  <p>Enquanto sua conta existir. Resultados de copas já disputadas continuam no histórico da liga.</p>
+  <h3>Seus direitos</h3>
+  <p>Você pode ver e corrigir seus dados em "Minha conta" e pedir a exclusão da conta e dos dados pessoais a qualquer momento. <span id="ctc">Fale com a organização pelo chat da liga.</span></p>
+</div></section>
+
+<section id="chave"><div class="w">
+  <div class="sh"><h2>Chave</h2><p>Primeiro aparecem os times inscritos. Depois do sorteio, a chave se monta e avança a cada resultado.</p></div>
+  <div class="bar"><label>Copa<select id="selT"></select></label></div>
+  <div class="steps" id="steps"></div>
+  <div class="pan" id="pan"></div>
+</div></section>
+
+<section class="alt" id="jogadores"><div class="w">
+  <div class="sh"><h2>Jogadores</h2><p>Elo e últimas partidas direto da Riot, com atalho para o perfil no OP.GG.</p></div>
+  <form class="bar" id="sf"><label>Riot ID<input id="q" placeholder="Nome#BR1" autocomplete="off"></label><button>Buscar</button></form>
+  <div id="jg"></div>
+</div></section>
+
+<section id="ranking"><div class="w">
+  <div class="sh"><h2>Ranking anual 2027</h2><p>Os 8 primeiros jogam a Grande Final em dezembro. Campeão de copa 100 pontos, vice 70 e 5 por vitória.</p></div>
+  <div id="rk"></div>
+</div></section>
+
+<section class="alt" id="time"><div class="w">
+  <div class="sh"><h2>Meu time</h2><p>Monte o escudo e o elenco. O capitão salva o time e inscreve nas copas.</p></div>
+  <div id="memberBox"></div>
+  <div class="tg">
+    <form class="form" id="tf">
+      <div class="two"><label>Nome do time<input id="tName" maxlength="22" placeholder="Ex.: Lobos do Sul"></label><label>TAG<input id="tTag" maxlength="4" placeholder="LDS"></label></div>
+      <label>Divisão<select id="tDiv"><option>Ferro a Prata</option><option>Ouro a Platina</option><option>Esmeralda a Diamante</option><option>Mestre ou acima</option></select></label>
+      <div class="box"><b>Já tem a logo do time?</b><br><span class="mut">Envie a imagem (PNG, JPG ou WebP) e ela vira o escudo do time. Sem logo, monte um escudo com as opções abaixo.</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><label class="btn sm" for="tLogo" style="cursor:pointer">Enviar logo</label><input type="file" id="tLogo" accept="image/png,image/jpeg,image/webp" hidden><button type="button" class="ghost sm" id="tLogoX" hidden>Tirar a logo e usar o escudo</button></div>
+        <span class="note" style="display:block;margin-top:8px">Use uma imagem sua. Logos ofensivas ou copiadas de outros times e marcas são removidas pela organização.</span></div>
+      <label>Formato do escudo<div class="chips" id="cShape"></div></label>
+      <label>Símbolo<div class="chips" id="cSym"></div></label>
+      <label>Desenho de fundo<div class="chips" id="cPat"></div></label>
+      <div class="half"><label>Cor principal<div class="chips" id="cC1"></div></label><label>Segunda cor<div class="chips" id="cC2"></div></label></div>
+      <div class="half"><label>Borda<div class="chips" id="cRim"></div></label><label>Efeito<div class="chips" id="cFx"></div></label></div>
+      <h3 style="margin:8px 0 0">Elenco</h3>
+      <div class="half"><label>Top<input id="p0" placeholder="Nome#BR1"></label><label>Jungle<input id="p1" placeholder="Nome#BR1"></label></div>
+      <div class="half"><label>Mid<input id="p2" placeholder="Nome#BR1"></label><label>ADC<input id="p3" placeholder="Nome#BR1"></label></div>
+      <label>Suporte<input id="p4" placeholder="Nome#BR1"></label>
+      <button type="submit" id="tSave">Salvar time</button>
+      <p class="err" id="tMsg"></p>
+      <div id="inv"></div>
+    </form>
+    <div class="pv"><div class="em" id="pvEm"></div><h3 id="pvName"></h3><span class="mut" id="pvMeta"></span>
+      <div class="sizes" id="pvSizes"></div>
+      <button type="button" class="ghost sm" id="tRnd">Sortear um visual</button>
+      <div class="xp" id="xpBox" hidden><span id="xpTxt"></span><div><i id="xpBar"></i></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="perfil"><div class="w">
+  <div class="sh"><h2>Meu mascote</h2><p>Cada jogador monta o seu. Ele aparece no chat, na sala da partida e na sua conta.</p></div>
+  <div class="tg">
+    <div class="form">
+      <div class="box"><b>Já tem um mascote?</b><br><span class="mut">Envie a sua imagem (PNG, JPG ou WebP). Ela aparece no lugar do mascote montado.</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><label class="btn sm" for="mImg" style="cursor:pointer">Enviar meu mascote</label><input type="file" id="mImg" accept="image/png,image/jpeg,image/webp" hidden><button type="button" class="ghost sm" id="mImgX" hidden>Tirar a imagem e montar um</button></div></div>
+      <label>Cabeça<div class="chips" id="mHead"></div></label>
+      <label>Orelhas<div class="chips" id="mEars"></div></label>
+      <label>Olhos<div class="chips" id="mEyes"></div></label>
+      <label>Boca<div class="chips" id="mMouth"></div></label>
+      <label>Acessório<div class="chips" id="mAcc"></div></label>
+      <div class="half"><label>Cor<div class="chips" id="mSkin"></div></label><label>Detalhe<div class="chips" id="mDet"></div></label></div>
+      <label>Fundo<div class="chips" id="mBg"></div></label>
+      <button type="button" id="mSave">Salvar mascote</button>
+    </div>
+    <div class="pv"><div class="em" id="mPv"></div><h3 id="mName"></h3><button type="button" class="ghost sm" id="mRnd">Sortear um mascote</button></div>
+  </div>
+</div></section>
+
+<section id="admin" hidden><div class="w">
+  <div class="sh"><h2>Administração</h2><p>Só você vê esta parte.</p></div>
+  <div class="adm" id="adm"></div>
+</div></section>
+
+<footer><div class="w">
+  <img src="img/logo.png" alt="Liga Penta">
+  <p>Liga Penta · campeonatos amadores independentes. <a href="#como">Como funciona</a> · <a href="#regras">Regulamento</a> · <a href="#privacidade">Política de privacidade</a></p>
+  <p>A Liga Penta não é um evento oficial da Riot Games, não é endossada pela Riot Games e não representa a opinião da Riot Games. League of Legends e Riot Games são marcas registradas da Riot Games, Inc.</p>
+</div></footer>
+</main>
+
+<nav class="bot" aria-label="Navegação">
+  <a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg>Início</a>
+  <a href="#minhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/></svg>Minhas</a>
+  <a href="#chave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h5v4H3zM3 15h5v4H3zM8 7h4v10H8M12 12h5M17 10h4v4h-4z"/></svg>Chave</a>
+  <a href="#ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Ranking</a>
+  <a href="#time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 20 6v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Time</a>
+</nav>
+
+<button id="chatFab" class="sm" aria-label="Abrir chat da liga"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button>
+<div id="intro" hidden role="dialog" aria-label="Abertura da Liga Penta">
+  <div id="inBg" aria-hidden="true"></div><div class="inshade" aria-hidden="true"></div>
+  <img src="img/logo.png" alt="Liga Penta" class="inlogo">
+  <div class="intop"><button class="ghost sm" id="inSound" hidden>Ligar o som</button><button class="ghost sm" id="inSkip">Pular</button></div>
+  <div class="insteps"><div class="inbar"><i id="inBar"></i></div><div id="inStep" aria-live="polite"></div><div class="indots" id="inDots"></div></div>
+  <button class="big" id="inGo">Entrar na liga</button>
+  <span class="note" id="inNote" style="color:#c9d3f2;text-align:center"></span>
+</div>
+<dialog id="dlg"><div class="dh"><h3 id="dT"></h3><p id="dS"></p></div><div class="db" id="dB"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
